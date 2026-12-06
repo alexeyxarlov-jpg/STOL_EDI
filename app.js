@@ -208,6 +208,113 @@ const DISHES = [
    items:[
     {n:'Какао Маккофе',q:'4 пакетик',g:'drinks'},{n:'Молоко',q:'300 мл',g:'dairy'},
     {n:'Сливки',q:'100 мл',g:'dairy'},{n:'Сахар',q:'1 ч. л.',g:'grocery'}]},
+
+  /* ---- кухни народов России ---- */
+  {id:'echpochmak', cat:'bakery', cuisine:['tatar'], name:'Эчпочмак', img:'echpochmak.png', time:'50 мин',
+   desc:'Татарский треугольный пирожок с говядиной и картошкой.',
+   items:[{n:'Тесто для пирожков',q:'300 г',g:'grocery'},{n:'Говядина',q:'150 г',g:'meat'},
+    {n:'Картофель',q:'2 шт',g:'veg'},{n:'Лук',q:'1 шт',g:'veg'},{n:'Яйцо',q:'1 шт',g:'dairy'}]},
+
+  {id:'kystybyi', cat:'bakery', cuisine:['tatar'], name:'Кыстыбый', img:'kystybyi.png', time:'30 мин',
+   desc:'Тонкая татарская лепёшка с картофельным пюре и маслом.',
+   items:[{n:'Мука',q:'200 г',g:'grocery'},{n:'Картофель',q:'3 шт',g:'veg'},
+    {n:'Молоко',q:'100 мл',g:'dairy'},{n:'Масло сливочное',q:'30 г',g:'dairy'}]},
+
+  {id:'gubadia', cat:'bakery', cuisine:['tatar'], name:'Губадия', img:'gubadia.png', time:'70 мин',
+   desc:'Праздничный татарский пирог: мясо, рис, изюм, курага и яйцо.',
+   items:[{n:'Тесто слоёное',q:'300 г',g:'grocery'},{n:'Фарш',q:'200 г',g:'meat'},
+    {n:'Рис',q:'100 г',g:'grocery'},{n:'Изюм',q:'50 г',g:'sweets'},{n:'Курага',q:'50 г',g:'sweets'},
+    {n:'Яйца',q:'2 шт',g:'dairy'}]},
+
+  {id:'belesh', cat:'bakery', cuisine:['tatar','bashkir'], name:'Белёш', img:'belesh.png', time:'60 мин',
+   desc:'Круглый пирог с мясом и картошкой — и татарский, и башкирский стол.',
+   items:[{n:'Тесто для пирожков',q:'300 г',g:'grocery'},{n:'Говядина',q:'200 г',g:'meat'},
+    {n:'Картофель',q:'2 шт',g:'veg'},{n:'Лук',q:'1 шт',g:'veg'},{n:'Бульон',q:'100 мл',g:'grocery'}]},
+
+  {id:'chakchak', cat:'sweets', cuisine:['tatar'], name:'Чак-чак', img:'chakchak.png', time:'40 мин',
+   desc:'Жареные шарики из теста, снованные в мёд — главная татарская сладость.',
+   items:[{n:'Мука',q:'200 г',g:'grocery'},{n:'Яйца',q:'2 шт',g:'dairy'},
+    {n:'Мёд',q:'150 г',g:'grocery'},{n:'Сахар',q:'50 г',g:'grocery'},
+    {n:'Масло растительное',q:'200 мл',g:'grocery'}]},
+
+  {id:'shulpa', cat:'soups', cuisine:['tatar'], name:'Шулпа', img:'shulpa.png', time:'70 мин',
+   desc:'Татарский мясной суп с картошкой и лапшой.',
+   items:[{n:'Говядина',q:'200 г',g:'meat'},{n:'Картофель',q:'2 шт',g:'veg'},
+    {n:'Морковь',q:'1 шт',g:'veg'},{n:'Лук',q:'1 шт',g:'veg'},{n:'Лапша',q:'50 г',g:'grocery'}]},
+
+  {id:'baursak', cat:'bakery', cuisine:['bashkir','kalmyk'], name:'Баурсак', img:'baursak.png', time:'30 мин',
+   desc:'Пышные жареные шарики из теста — башкирская и калмыцкая закуска.',
+   items:[{n:'Мука',q:'200 г',g:'grocery'},{n:'Яйцо',q:'1 шт',g:'dairy'},
+    {n:'Молоко',q:'100 мл',g:'dairy'},{n:'Сахар',q:'1 ст. л.',g:'grocery'},
+    {n:'Масло растительное',q:'200 мл',g:'grocery'}]},
+
+  {id:'kumys', cat:'drinks', cuisine:['bashkir'], name:'Кумыс', img:'kumys.png', time:'2 мин',
+   desc:'Напиток из кобыльего молока — лёгкая кислинка и хмель.',
+   items:[{n:'Кумыс',q:'500 мл',g:'drinks'}]},
+
+  {id:'khinkal', cat:'hot', cuisine:['caucasus'], name:'Хинкал', img:'khinkal.png', time:'60 мин',
+   desc:'Дагестанские галушки с мясным соусом и чесноком.',
+   items:[{n:'Мука',q:'200 г',g:'grocery'},{n:'Яйцо',q:'1 шт',g:'dairy'},
+    {n:'Говядина',q:'200 г',g:'meat'},{n:'Лук',q:'1 шт',g:'veg'},
+    {n:'Помидоры',q:'2 шт',g:'veg'},{n:'Чеснок',q:'2 зубчик',g:'veg'}]},
+
+  {id:'osetian', cat:'bakery', cuisine:['caucasus'], name:'Осетинский пирог', img:'osetian.png', time:'50 мин',
+   desc:'Круглый пирог с сыром и зеленью — осетинская классика.',
+   items:[{n:'Тесто для пирожков',q:'300 г',g:'grocery'},{n:'Сыр твёрдый',q:'200 г',g:'dairy'},
+    {n:'Зелень',q:'1 пучок',g:'veg'},{n:'Масло сливочное',q:'30 г',g:'dairy'}]},
+
+  {id:'zhizhig', cat:'hot', cuisine:['caucasus'], name:'Жижиг-галнаш', img:'zhizhig.png', time:'80 мин',
+   desc:'Чеченское блюдо из кусков мяса с рисом и томатным соусом.',
+   items:[{n:'Говядина',q:'250 г',g:'meat'},{n:'Рис',q:'100 г',g:'grocery'},
+    {n:'Лук',q:'1 шт',g:'veg'},{n:'Помидоры',q:'2 шт',g:'veg'},{n:'Специи',q:'1 ч. л.',g:'grocery'}]},
+
+  {id:'adyghe', cat:'cheese', cuisine:['caucasus'], name:'Адыгейский сыр', img:'adyghe.png', time:'5 мин',
+   desc:'Мягкий сыр с нежной кислинкой, с зеленью и хлебом.',
+   items:[{n:'Сыр адыгейский',q:'150 г',g:'dairy'},{n:'Зелень',q:'1 пучок',g:'veg'},
+    {n:'Хлеб',q:'2 ломтик',g:'grocery'}]},
+
+  {id:'ukha', cat:'soups', cuisine:['pomor'], name:'Поморская уха', img:'ukha.png', time:'45 мин',
+   desc:'Прозрачный суп из белой рыбы с картошкой и зеленью.',
+   items:[{n:'Рыба белая',q:'300 г',g:'meat'},{n:'Картофель',q:'2 шт',g:'veg'},
+    {n:'Лук',q:'1 шт',g:'veg'},{n:'Морковь',q:'1 шт',g:'veg'},
+    {n:'Вода',q:'700 мл',g:'drinks'},{n:'Зелень',q:'1 пучок',g:'veg'}]},
+
+  {id:'kalitki', cat:'bakery', cuisine:['pomor'], name:'Калитки', img:'kalitki.png', time:'45 мин',
+   desc:'Поморские открытые пирожки с рыбой, картошкой или грибами.',
+   items:[{n:'Тесто для пирожков',q:'300 г',g:'grocery'},{n:'Рыба белая',q:'150 г',g:'meat'},
+    {n:'Лук',q:'1 шт',g:'veg'},{n:'Картофель',q:'1 шт',g:'veg'},
+    {n:'Масло сливочное',q:'20 г',g:'dairy'}]},
+
+  {id:'stroganina', cat:'snacks', cuisine:['pomor','siberian'], name:'Строганина', img:'stroganina.png', time:'10 мин',
+   desc:'Тонкие ломтики свежемороженой белой рыбы с солью и лимоном.',
+   items:[{n:'Рыба белая',q:'200 г',g:'meat'},{n:'Лимон',q:'0.5 шт',g:'veg'},
+    {n:'Соль',q:'1 ч. л.',g:'grocery'},{n:'Перец',q:'0.5 ч. л.',g:'grocery'}]},
+
+  {id:'pelmeni', cat:'hot', cuisine:['siberian'], name:'Сибирские пельмени', img:'pelmeni.png', time:'45 мин',
+   desc:'Пельмени со сметаной — сибирский вариант домашнего ужина.',
+   items:[{n:'Тесто для пельменей',q:'300 г',g:'grocery'},{n:'Фарш',q:'250 г',g:'meat'},
+    {n:'Лук',q:'1 шт',g:'veg'},{n:'Сметана',q:'3 ст. л.',g:'dairy'}]},
+
+  {id:'pinenuts', cat:'snacks', cuisine:['siberian'], name:'Кедровые орехи', img:'pinenuts.png', time:'2 мин',
+   desc:'Сибирская закуска к чаю и какао.',
+   items:[{n:'Орехи кедровые',q:'80 г',g:'sweets'}]},
+
+  {id:'bortsog', cat:'sweets', cuisine:['kalmyk'], name:'Борцог', img:'bortsog.png', time:'30 мин',
+   desc:'Калмыцкие хрустящие оладьи, похожие на баурсак.',
+   items:[{n:'Мука',q:'200 г',g:'grocery'},{n:'Яйцо',q:'1 шт',g:'dairy'},
+    {n:'Молоко',q:'100 мл',g:'dairy'},{n:'Сахар',q:'1 ч. л.',g:'grocery'},
+    {n:'Масло растительное',q:'200 мл',g:'grocery'}]},
+
+  {id:'jomba', cat:'drinks', cuisine:['kalmyk','buryat'], name:'Джомба', img:'jomba.png', time:'10 мин',
+   desc:'Калмыцкий и бурятский чай с молоком, солью и маслом.',
+   items:[{n:'Чай зелёный',q:'2 ч. л.',g:'grocery'},{n:'Молоко',q:'300 мл',g:'dairy'},
+    {n:'Вода',q:'200 мл',g:'drinks'},{n:'Соль',q:'1 ч. л.',g:'grocery'},
+    {n:'Масло сливочное',q:'20 г',g:'dairy'}]},
+
+  {id:'khuushuur', cat:'hot', cuisine:['buryat'], name:'Хуушур', img:'khuushuur.png', time:'50 мин',
+   desc:'Бурятские вареники с мясом, подаются со сметаной.',
+   items:[{n:'Тесто для пельменей',q:'300 г',g:'grocery'},{n:'Говядина',q:'200 г',g:'meat'},
+    {n:'Лук',q:'1 шт',g:'veg'},{n:'Сметана',q:'2 ст. л.',g:'dairy'}]},
 ];
 
 const BASE_IDS = ['olivie','caesar','cheese','carrot','tomato','caviar','skewers','sausage','hotchicken','mandarin','muffin','cola','juice','lime','cocoa'];
@@ -220,6 +327,23 @@ const PRESETS = [
   {id:'sweet', name:'Сладкий стол', desc:'Фрукты, десерты, выпечка и какао',
    ids:['fruitplate','bakedapple','grapes','mandarin','truffles','brownie','cookies','croissant','applepie','cheeseplate','cocoa']},
   {id:'feast', name:'Большой стол', desc:'Всё, что есть в конструкторе', ids:DISHES.map(d=>d.id)},
+];
+
+const CUISINE_NAMES = {
+  tatar:'Татарская кухня', bashkir:'Башкирская кухня', caucasus:'Кавказская кухня',
+  pomor:'Поморская кухня', siberian:'Сибирская кухня', kalmyk:'Калмыцкая кухня',
+  buryat:'Бурятская кухня'
+};
+
+const CUISINES = [
+  {id:'tatar',    name:'Татарский Новый год', desc:'Эчпочмак, кыстыбый, губадия, белёш, чак-чак и шулпа'},
+  {id:'bashkir',  name:'Башкирский стол',     desc:'Белёш, баурсак и кумыс — сытно и по-домашнему'},
+  {id:'caucasus', name:'Кавказский стол',     desc:'Дагестан, Осетия, Чечня и Адыгея в одном меню'},
+  {id:'pomor',    name:'Поморский стол',      desc:'Уха, калитки и строганина из белой рыбы'},
+  {id:'siberian', name:'Сибирский стол',      desc:'Пельмени, строганина и кедровые орехи'},
+  {id:'kalmyk',   name:'Калмыцкий стол',      desc:'Борцог, баурсак и чай джомба'},
+  {id:'buryat',   name:'Бурятский стол',      desc:'Хуушур и джомба — просто и по-степному'},
+  {id:'all',      name:'Вся Россия',          desc:'Все национальные блюда конструктора сразу'},
 ];
 
 /* ---------- state ---------- */
@@ -308,34 +432,62 @@ function renderPresets(){
   }).join('');
 }
 
+/* ---------- cuisines of Russia ---------- */
+function cuisineIds(id){
+  return id==='all' ? DISHES.filter(d=>d.cuisine).map(d=>d.id)
+                    : DISHES.filter(d=>d.cuisine&&d.cuisine.includes(id)).map(d=>d.id);
+}
+function renderCuisines(){
+  $('#cuisineGrid').innerHTML=CUISINES.map(c=>{
+    const ids=cuisineIds(c.id);
+    const covers=ids.slice(0,4).map(id=>`<img src="assets/${byId[id].img}" alt="" loading="lazy">`).join('');
+    return `<button class="cuisine-card" data-cuisine="${c.id}" type="button">
+      <div class="preset-covers">${covers}${ids.length>4?`<span class="more">+${ids.length-4}</span>`:''}</div>
+      <div class="preset-name">${esc(c.name)}</div>
+      <div class="preset-desc">${esc(c.desc)}</div>
+      <div class="preset-foot"><span>блюд <b>${ids.length}</b></span><span>собрать →</span></div>
+    </button>`;
+  }).join('');
+}
+
 /* ---------- filters + menu ---------- */
 function renderFilters(){
-  const all=[{id:'all',name:'Всё',icon:'#i-sparkle'},...CATS];
+  const all=[{id:'all',name:'Всё'},...CATS,{id:'recipes',name:'С рецептами'}];
   $('#filters').innerHTML=all.map(c=>
     `<button class="filter-btn ${filter===c.id?'active':''}" data-filter="${c.id}" type="button">${c.name}</button>`).join('');
 }
+function dishCard(d){
+  return `<article class="dish ${selected.has(d.id)?'selected':''}" data-id="${d.id}" role="button" tabindex="0" aria-pressed="${selected.has(d.id)}" aria-label="${esc(d.name)}">
+    <div class="dish-img"><img src="assets/${d.img}" alt="${esc(d.name)}" loading="lazy">${d.recipe?`<span class="recipe-badge" title="Есть пошаговый рецепт">${icon('#i-book')}</span>`:''}<span class="dish-check">${icon('#i-check')}</span></div>
+    <div class="dish-body">
+      ${d.cuisine?`<span class="cuisine-label">${CUISINE_NAMES[d.cuisine[0]]}</span>`:''}
+      <h4>${esc(d.name)}</h4>
+      <p class="dish-desc">${esc(d.desc)}</p>
+      <ul class="ing-list">${d.items.map(i=>`<li title="${esc(i.n)} — ${esc(displayQty(i.q))}">${esc(i.n)} ${esc(displayQty(i.q))}</li>`).join('')}</ul>
+      <div class="dish-foot">
+        <span class="dish-state">${selected.has(d.id)?'в меню':'+ добавить'}</span>
+        ${d.recipe?`<button class="dish-recipe" data-recipe="${d.id}" type="button">${icon('#i-book')} рецепт</button>`:''}
+        <span class="dish-portions">на ${persons}</span>
+      </div>
+    </div>
+  </article>`;
+}
 function renderMenu(){
+  if(filter==='recipes'){
+    const dishes=DISHES.filter(d=>d.recipe);
+    $('#menuContainer').innerHTML=`<div class="cat-block">
+      <div class="cat-title"><span class="cat-icon">${icon('#i-book')}</span><h3>Рецепты</h3><span class="rule"></span><span class="qty">${dishes.length} блюд</span></div>
+      <div class="dish-grid">${dishes.map(dishCard).join('')}</div>
+    </div>`;
+    return;
+  }
   const shown=CATS.filter(c=>filter==='all'||filter===c.id);
   $('#menuContainer').innerHTML=shown.map(cat=>{
     const dishes=DISHES.filter(d=>d.cat===cat.id);
     const picked=dishes.filter(d=>selected.has(d.id)).length;
-    const cards=dishes.map(d=>`
-      <article class="dish ${selected.has(d.id)?'selected':''}" data-id="${d.id}" role="button" tabindex="0" aria-pressed="${selected.has(d.id)}" aria-label="${esc(d.name)}">
-        <div class="dish-img"><img src="assets/${d.img}" alt="${esc(d.name)}" loading="lazy"><span class="dish-check">${icon('#i-check')}</span></div>
-        <div class="dish-body">
-          <h4>${esc(d.name)}</h4>
-          <p class="dish-desc">${esc(d.desc)}</p>
-          <ul class="ing-list">${d.items.map(i=>`<li title="${esc(i.n)} — ${esc(displayQty(i.q))}">${esc(i.n)} ${esc(displayQty(i.q))}</li>`).join('')}</ul>
-          <div class="dish-foot">
-            <span class="dish-state">${selected.has(d.id)?'в меню':'+ добавить'}</span>
-            ${d.recipe?`<button class="dish-recipe" data-recipe="${d.id}" type="button">рецепт</button>`:''}
-            <span class="dish-portions">на ${persons}</span>
-          </div>
-        </div>
-      </article>`).join('');
     return `<div class="cat-block">
       <div class="cat-title"><span class="cat-icon">${icon(cat.icon)}</span><h3>${cat.name}</h3><span class="rule"></span><span class="qty">${picked} из ${dishes.length}</span></div>
-      <div class="dish-grid">${cards}</div>
+      <div class="dish-grid">${dishes.map(dishCard).join('')}</div>
     </div>`;
   }).join('');
 }
@@ -388,7 +540,7 @@ function renderSummary(pop=false){
   }).join('');
 }
 function renderAll(pop=false){
-  renderPersons(); renderPresets(); renderFilters(); renderMenu(); renderSummary(pop);
+  renderPersons(); renderPresets(); renderCuisines(); renderFilters(); renderMenu(); renderSummary(pop);
   renderTable(); renderFinalList();
   save(LS_SELECTED,[...selected]); save(LS_PERSONS,persons);
 }
@@ -475,6 +627,12 @@ $('#presetGrid').addEventListener('click',e=>{
   const btn=e.target.closest('[data-preset]'); if(!btn) return;
   const p=PRESETS.find(x=>x.id===btn.dataset.preset);
   selected=new Set(p.ids); renderAll(true); toast(`«${p.name}» — ${p.ids.length} блюд`);
+});
+$('#cuisineGrid').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-cuisine]'); if(!btn) return;
+  const ids=cuisineIds(btn.dataset.cuisine);
+  selected=new Set(ids); renderAll(true);
+  toast(`Стол собран: ${CUISINES.find(c=>c.id===btn.dataset.cuisine).name} · ${ids.length} блюд`);
 });
 $('#filters').addEventListener('click',e=>{
   const btn=e.target.closest('[data-filter]'); if(!btn) return;

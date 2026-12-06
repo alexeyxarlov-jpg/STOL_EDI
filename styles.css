@@ -122,6 +122,13 @@ p{margin:0}
 .preset-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 .preset-foot b{color:var(--ink);font-size:13px;font-weight:700}
 
+/* cuisines of Russia */
+.cuisine-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cuisine-card{position:relative;text-align:left;padding:16px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;min-height:190px;transition:border-color .18s,transform .18s}
+.cuisine-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.cuisine-card .preset-foot span:last-child{color:var(--accent);font-weight:700}
+.cuisine-label{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+
 /* filters */
 .filters{display:flex;gap:20px;flex-wrap:wrap}
 .filter-btn{position:relative;padding:0 0 5px;border:0;background:transparent;font-size:12px;font-weight:600;color:var(--muted)}
@@ -158,8 +165,11 @@ p{margin:0}
 .dish-state{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .dish.selected .dish-state{color:var(--accent)}
 .dish-portions{font-size:10px;color:var(--muted);margin-left:auto}
-.dish-recipe{border:0;background:transparent;padding:0;font-size:10px;font-weight:700;color:var(--green);border-bottom:1px solid var(--line-dark);letter-spacing:.02em}
-.dish-recipe:hover{color:var(--accent);border-color:var(--accent)}
+.dish-recipe{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;padding:0;font-size:11px;font-weight:700;color:var(--accent);border-bottom:1px solid var(--line-dark);letter-spacing:.02em;white-space:nowrap}
+.dish-recipe .ic{width:13px;height:13px}
+.dish-recipe:hover{color:var(--green);border-color:var(--green)}
+.recipe-badge{position:absolute;left:10px;top:10px;width:25px;height:25px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line-dark);color:var(--accent)}
+.recipe-badge .ic{width:14px;height:14px}
 
 /* footer */
 .footer{position:relative;z-index:2;margin-top:76px;padding:28px 0 44px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px}
@@ -236,6 +246,7 @@ p{margin:0}
 /* responsive */
 @media(max-width:1100px){
   .preset-grid{grid-template-columns:repeat(3,1fr)}
+  .cuisine-grid{grid-template-columns:repeat(3,1fr)}
   .dish-grid{grid-template-columns:repeat(3,1fr)}
   .hero-inner{grid-template-columns:1fr .7fr;gap:28px}
 }
@@ -248,6 +259,7 @@ p{margin:0}
   .summary-actions .btn{flex:1}
   .summary-count{padding-left:0;border-left:0}
   .dish-grid{grid-template-columns:repeat(2,1fr)}
+  .cuisine-grid{grid-template-columns:repeat(2,1fr)}
   .menu-head{align-items:flex-start}
   .filters{gap:16px}
   .section{padding-top:52px}
@@ -261,7 +273,8 @@ p{margin:0}
   .summary{padding:14px}
   .dish-grid{grid-template-columns:1fr}
   .preset-grid{grid-template-columns:1fr}
-  .preset{min-height:auto}
+  .cuisine-grid{grid-template-columns:1fr}
+  .preset,.cuisine-card{min-height:auto}
   .dish-body h4{min-height:0}
   .dish-desc{min-height:0}
   .ing-list{grid-template-columns:1fr}
