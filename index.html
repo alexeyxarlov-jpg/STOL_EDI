@@ -50,13 +50,13 @@
 <header class="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <div class="eyebrow"><svg class="ic"><use href="#i-sparkle"/></svg> финальный состав и новые идеи</div>
+      <div class="eyebrow"><svg class="ic"><use href="#i-sparkle"/></svg> конструктор новогоднего стола</div>
       <h1>Стол на двоих<span>.</span></h1>
-      <p class="hero-lead">Ваш проверенный состав — оливье и цезарь, картофель с курицей, тарталетки с икрой, мандарины и какао. Рядом добавил фрукты, сладости, сыры и супы. Соберите меню на любое число гостей.</p>
+      <p class="hero-lead">Оливье и цезарь, картофель с курицей, тарталетки с икрой, сельдь под шубой, мандарины и какао — или соберите стол по традициям народов России. Количества пересчитываются на любое число гостей.</p>
       <div class="hero-badges">
         <span class="badge"><svg class="ic"><use href="#i-people"/></svg> <span id="personBadge">2 персоны</span></span>
-        <span class="badge">без селёдки</span>
-        <span class="badge">рецепты — из проверенных источников</span>
+        <span class="badge">кухни народов России</span>
+        <span class="badge">рецепты — проверенные и редакционные</span>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -104,11 +104,11 @@
   </section>
 
   <!-- the table -->
-  <section class="section table-section">
+  <section class="section table-section" id="table">
     <div class="section-head table-head">
       <div>
         <div class="kicker">01 — Стол</div>
-        <h2>Вот он, ваш стол</h2>
+        <h2>Вот он, новогодний стол</h2>
         <p>Тарелки с тем, что выбрано. Нажмите на тарелку — блюдо уберётся. Режим «Все блюда» покажет весь конструктор сразу.</p>
       </div>
       <div class="table-toggle">
@@ -123,19 +123,19 @@
   </section>
 
   <!-- presets -->
-  <section class="section">
+  <section class="section" id="variants">
     <div class="section-head">
       <div>
         <div class="kicker">02 — Варианты</div>
         <h2>Готовые варианты</h2>
-        <p>«Наш выбор» — договорённый состав. Остальные варианты собирают меню целиком из закусок, сладостей или салатов с горячим.</p>
+        <p>«Базовый стол» — классический вариант. Остальные собраны по балансу: лёгкий, сытный, рыбный, вегетарианский, семейный и другие — с салатом, закуской, горячим, десертом и напитками.</p>
       </div>
     </div>
     <div class="preset-grid" id="presetGrid"></div>
   </section>
 
   <!-- cuisines of Russia -->
-  <section class="section cuisine-section">
+  <section class="section cuisine-section" id="cuisines">
     <div class="section-head">
       <div>
         <div class="kicker">03 — Кухни народов России</div>
@@ -147,20 +147,20 @@
   </section>
 
   <!-- menu -->
-  <section class="section menu-section">
+  <section class="section menu-section" id="menu">
     <div class="section-head menu-head">
       <div>
         <div class="kicker">04 — Конструктор</div>
         <h2>Соберите своё меню</h2>
-        <p>Нажмите на карточку, чтобы убрать блюдо или вернуть его. У блюд с иконкой книги есть пошаговый рецепт — откройте фильтр «С рецептами» или кнопку внизу карточки.</p>
+        <p>Нажмите на карточку, чтобы убрать блюдо или вернуть его. У большинства блюд есть пошаговый рецепт — откройте кнопку «рецепт» внизу карточки или фильтр «С рецептами».</p>
       </div>
-      <div class="filters" id="filters"></div>
     </div>
+    <div class="filters" id="filters"></div>
     <div id="menuContainer"></div>
   </section>
 
   <!-- final list -->
-  <section class="section final-section">
+  <section class="section final-section" id="final">
     <div class="section-head">
       <div>
         <div class="kicker">05 — Итог</div>
@@ -177,9 +177,33 @@
 
   <footer class="footer">
     <svg class="ic"><use href="#i-snow"/></svg>
-    <span>Финальный состав на двоих · селёдки нет · рецепты от BBC Good Food · выбор сохраняется в браузере</span>
+    <span>Конструктор новогоднего стола · кухни народов России · рецепты BBC Good Food и редакционные · выбор сохраняется в браузере</span>
   </footer>
 </main>
+
+<!-- rail navigation -->
+<nav class="rail" id="rail" aria-label="Разделы страницы">
+  <div class="rail-cap">Разделы</div>
+  <ol class="rail-list" id="railList"></ol>
+</nav>
+
+<!-- compact navigation for narrow screens -->
+<button class="nav-fab" id="navFab" type="button" aria-expanded="false" aria-controls="navSheet">
+  <svg class="ic"><use href="#i-list"/></svg>
+  <b id="navFabNum">00</b>
+  <span id="navFabText">Разделы</span>
+</button>
+
+<div class="nav-sheet" id="navSheet" aria-hidden="true">
+  <div class="nav-sheet-backdrop" data-nav-close></div>
+  <div class="nav-sheet-panel" role="dialog" aria-modal="true" aria-label="Разделы страницы">
+    <div class="nav-sheet-head">
+      <span>Разделы</span>
+      <button class="nav-sheet-close" type="button" data-nav-close aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <ol class="nav-sheet-list" id="navSheetList"></ol>
+  </div>
+</div>
 
 <!-- shopping modal -->
 <div class="modal" id="modal" aria-hidden="true">
@@ -219,6 +243,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
+<script src="recipes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
