@@ -24,7 +24,7 @@ const GROUPS = [
 ];
 
 const DISHES = [
-  /* ---- ваш финальный состав ---- */
+  /* ---- базовый стол ---- */
   {id:'olivie', cat:'salads', name:'Оливье', img:'olivie.png', time:'35 мин',
    desc:'Яйца, колбаска, картошка, горошек и солёные огурчики.',
    items:[
@@ -41,7 +41,15 @@ const DISHES = [
     {n:'Черри',q:'6 шт',g:'veg'},{n:'Яйцо',q:'1 шт',g:'dairy'},
     {n:'Пармезан',q:'30 г',g:'dairy'}]},
 
-  {id:'cheese', cat:'salads', name:'Сырный по-еврейски', img:'salad.png', time:'15 мин',
+  {id:'herring', cat:'salads', name:'Сельдь под шубой', img:'herring.png', time:'40 мин',
+   desc:'Классический салат из сельди, свёклы, картофеля, моркови и лука под майонезом.',
+   items:[
+    {n:'Сельдь',q:'150 г',g:'meat'},{n:'Свёкла',q:'2 шт',g:'veg'},
+    {n:'Картофель',q:'2 шт',g:'veg'},{n:'Морковь',q:'1 шт',g:'veg'},
+    {n:'Лук',q:'1 шт',g:'veg'},{n:'Яйца',q:'2 шт',g:'dairy'},
+    {n:'Майонез',q:'3 ст. л.',g:'grocery'}]},
+
+  {id:'cheese', cat:'salads', name:'Сырный салат', img:'salad.png', time:'15 мин',
    desc:'Сыр, чеснок, яйца и майонез — на помидорках, в маленькой тарелочке.',
    items:[
     {n:'Сыр твёрдый',q:'100 г',g:'dairy'},{n:'Чеснок',q:'1 зубчик',g:'veg'},
@@ -315,11 +323,197 @@ const DISHES = [
    desc:'Бурятские вареники с мясом, подаются со сметаной.',
    items:[{n:'Тесто для пельменей',q:'300 г',g:'grocery'},{n:'Говядина',q:'200 г',g:'meat'},
     {n:'Лук',q:'1 шт',g:'veg'},{n:'Сметана',q:'2 ст. л.',g:'dairy'}]},
+
+  /* ---- новогодняя классика ---- */
+  {id:'vinaigrette', cat:'salads', name:'Винегрет', img:'vinaigrette.png', time:'25 мин',
+   desc:'Свёкла, картофель, морковь, квашеная капуста и горошек под маслом.',
+   items:[{n:'Свёкла',q:'1 шт',g:'veg'},{n:'Картофель',q:'2 шт',g:'veg'},
+    {n:'Морковь',q:'1 шт',g:'veg'},{n:'Капуста квашеная',q:'3 ст. л.',g:'grocery'},
+    {n:'Горошек консервированный',q:'3 ст. л.',g:'grocery'},{n:'Масло оливковое',q:'2 ст. л.',g:'grocery'}]},
+
+  {id:'crabsalad', cat:'salads', name:'Салат с крабовыми палочками', img:'crabsalad.png', time:'20 мин',
+   desc:'Крабовые палочки, яйца, сыр и огурцы с майонезом.',
+   items:[{n:'Крабовые палочки',q:'150 г',g:'meat'},{n:'Яйца',q:'2 шт',g:'dairy'},
+    {n:'Сыр твёрдый',q:'60 г',g:'dairy'},{n:'Огурцы',q:'1 шт',g:'veg'},
+    {n:'Майонез',q:'2 ст. л.',g:'grocery'}]},
+
+  {id:'sauerkraut', cat:'salads', name:'Квашеная капуста с луком', img:'sauerkraut.png', time:'10 мин',
+   desc:'Классическая кислая закуска с луком и подсолнечным маслом.',
+   items:[{n:'Капуста квашеная',q:'200 г',g:'grocery'},{n:'Лук',q:'0.5 шт',g:'veg'},
+    {n:'Масло растительное',q:'1 ст. л.',g:'grocery'},{n:'Сахар',q:'0.5 ч. л.',g:'grocery'}]},
+
+  {id:'beetroot', cat:'salads', name:'Свёкла с грецким орехом', img:'beetroot.png', time:'20 мин',
+   desc:'Отварная свёкла, грецкий орех и сметана.',
+   items:[{n:'Свёкла',q:'2 шт',g:'veg'},{n:'Орехи грецкие',q:'40 г',g:'sweets'},
+    {n:'Сметана',q:'2 ст. л.',g:'dairy'},{n:'Чеснок',q:'1 зубчик',g:'veg'}]},
+
+  {id:'sprats', cat:'snacks', name:'Бутерброды с килькой', img:'sprats.png', time:'10 мин',
+   desc:'Хлеб, масло и килька в томате — узнаваемая новогодняя закуска.',
+   items:[{n:'Хлеб',q:'4 ломтик',g:'grocery'},{n:'Масло сливочное',q:'20 г',g:'dairy'},
+    {n:'Килька в томате',q:'100 г',g:'meat'},{n:'Зелень',q:'1 пучок',g:'veg'}]},
+
+  {id:'shrimp', cat:'snacks', name:'Креветки на блюде', img:'shrimp.png', time:'15 мин',
+   desc:'Отварные креветки с лимоном и зеленью.',
+   items:[{n:'Креветки',q:'200 г',g:'meat'},{n:'Лимон',q:'0.5 шт',g:'veg'},
+    {n:'Зелень',q:'1 пучок',g:'veg'},{n:'Соль',q:'1 ч. л.',g:'grocery'}]},
+
+  {id:'hummus', cat:'snacks', name:'Хумус', img:'hummus.png', time:'15 мин',
+   desc:'Нутовый пюре с tahini, лимоном и оливковым маслом.',
+   items:[{n:'Нут',q:'150 г',g:'grocery'},{n:'Паста тахини',q:'2 ст. л.',g:'grocery'},
+    {n:'Лимон',q:'0.5 шт',g:'veg'},{n:'Масло оливковое',q:'1 ст. л.',g:'grocery'},
+    {n:'Чеснок',q:'1 зубчик',g:'veg'}]},
+
+  {id:'olives', cat:'snacks', name:'Оливки и маслины', img:'olives.png', time:'5 мин',
+   desc:'Маленькая тарелочка к сыру и нарезке.',
+   items:[{n:'Оливки',q:'60 г',g:'grocery'},{n:'Маслины',q:'60 г',g:'grocery'}]},
+
+  {id:'sandwich', cat:'snacks', name:'Бутерброды с сыром и колбасой', img:'sandwich.png', time:'10 мин',
+   desc:'Простые бутерброды, которые всегда уходят первыми.',
+   items:[{n:'Хлеб',q:'4 ломтик',g:'grocery'},{n:'Сыр твёрдый',q:'60 г',g:'dairy'},
+    {n:'Колбаска',q:'80 г',g:'meat'},{n:'Масло сливочное',q:'20 г',g:'dairy'}]},
+
+  {id:'lasagna', cat:'hot', name:'Лазанья', img:'lasagna.png', time:'60 мин',
+   desc:'Слои теста, фарш, томатный соус, белый соус и сыр.',
+   items:[{n:'Листы лазаньи',q:'6 шт',g:'grocery'},{n:'Фарш',q:'200 г',g:'meat'},
+    {n:'Соус томатный',q:'150 г',g:'grocery'},{n:'Соус белый',q:'100 г',g:'dairy'},
+    {n:'Сыр твёрдый',q:'80 г',g:'dairy'}]},
+
+  {id:'turkey', cat:'hot', name:'Запечённая индейка', img:'turkey.png', time:'90 мин',
+   desc:'Филе индейки в фольге с овощами и специями.',
+   items:[{n:'Филе индейки',q:'300 г',g:'meat'},{n:'Картофель',q:'2 шт',g:'veg'},
+    {n:'Морковь',q:'1 шт',g:'veg'},{n:'Лук',q:'1 шт',g:'veg'},
+    {n:'Специи',q:'1 ч. л.',g:'grocery'}]},
+
+  {id:'goose', cat:'hot', name:'Гусь с яблоками', img:'goose.png', time:'120 мин',
+   desc:'Праздничное запечённое блюдо с кислыми яблоками.',
+   items:[{n:'Гусь',q:'400 г',g:'meat'},{n:'Яблоки',q:'2 шт',g:'sweets'},
+    {n:'Лук',q:'1 шт',g:'veg'},{n:'Специи',q:'1 ч. л.',g:'grocery'}]},
+
+  {id:'stuffedpepper', cat:'hot', name:'Фаршированный перец', img:'stuffedpepper.png', time:'60 мин',
+   desc:'Перцы с мясом, рисом и томатным соусом.',
+   items:[{n:'Перец болгарский',q:'2 шт',g:'veg'},{n:'Фарш',q:'150 г',g:'meat'},
+    {n:'Рис',q:'50 г',g:'grocery'},{n:'Помидоры',q:'2 шт',g:'veg'},
+    {n:'Лук',q:'0.5 шт',g:'veg'}]},
+
+  {id:'meatballs', cat:'hot', name:'Тефтели в соусе', img:'meatballs.png', time:'45 мин',
+   desc:'Маленькие мясные шарики в томатно-сливочном соусе.',
+   items:[{n:'Фарш',q:'200 г',g:'meat'},{n:'Рис',q:'30 г',g:'grocery'},
+    {n:'Лук',q:'1 шт',g:'veg'},{n:'Соус томатный',q:'100 г',g:'grocery'},
+    {n:'Сливки',q:'50 мл',g:'dairy'}]},
+
+  {id:'mushrooms', cat:'hot', name:'Шампиньоны в сметане', img:'mushrooms.png', time:'25 мин',
+   desc:'Грибы, обжаренные со луком и тушёные в сметане.',
+   items:[{n:'Шампиньоны',q:'200 г',g:'veg'},{n:'Лук',q:'1 шт',g:'veg'},
+    {n:'Сметана',q:'3 ст. л.',g:'dairy'},{n:'Масло сливочное',q:'20 г',g:'dairy'}]},
+
+  {id:'pilaf', cat:'hot', name:'Плов', img:'pilaf.png', time:'60 мин',
+   desc:'Рис с мясом, морковью и луком.',
+   items:[{n:'Рис',q:'150 г',g:'grocery'},{n:'Говядина',q:'150 г',g:'meat'},
+    {n:'Морковь',q:'1 шт',g:'veg'},{n:'Лук',q:'1 шт',g:'veg'},
+    {n:'Масло растительное',q:'2 ст. л.',g:'grocery'}]},
+
+  {id:'mash', cat:'hot', name:'Картофельное пюре', img:'mash.png', time:'30 мин',
+   desc:'Нежное пюре с молоком и сливочным маслом.',
+   items:[{n:'Картофель',q:'4 шт',g:'veg'},{n:'Молоко',q:'100 мл',g:'dairy'},
+    {n:'Масло сливочное',q:'30 г',g:'dairy'},{n:'Соль',q:'1 ч. л.',g:'grocery'}]},
+
+  {id:'stew', cat:'hot', name:'Овощное рагу', img:'stew.png', time:'40 мин',
+   desc:'Кабачок, морковь, картофель и лук, тушёные вместе.',
+   items:[{n:'Кабачок',q:'1 шт',g:'veg'},{n:'Картофель',q:'2 шт',g:'veg'},
+    {n:'Морковь',q:'1 шт',g:'veg'},{n:'Лук',q:'1 шт',g:'veg'},
+    {n:'Масло оливковое',q:'2 ст. л.',g:'grocery'}]},
+
+  {id:'napoleon', cat:'sweets', name:'Торт Наполеон', img:'napoleon.png', time:'90 мин',
+   desc:'Слоёное тесто и заварной крем — новогодняя классика.',
+   items:[{n:'Тесто слоёное',q:'400 г',g:'grocery'},{n:'Молоко',q:'300 мл',g:'dairy'},
+    {n:'Яйца',q:'2 шт',g:'dairy'},{n:'Сахар',q:'100 г',g:'grocery'},
+    {n:'Масло сливочное',q:'100 г',g:'dairy'}]},
+
+  {id:'honeycake', cat:'sweets', name:'Медовик', img:'honeycake.png', time:'90 мин',
+   desc:'Медовые коржи со сметанным кремом.',
+   items:[{n:'Мука',q:'250 г',g:'grocery'},{n:'Мёд',q:'100 г',g:'grocery'},
+    {n:'Яйца',q:'2 шт',g:'dairy'},{n:'Сметана',q:'200 г',g:'dairy'},
+    {n:'Сахар',q:'100 г',g:'grocery'}]},
+
+  {id:'gingerbread', cat:'sweets', name:'Пряники', img:'gingerbread.png', time:'40 мин',
+   desc:'Мягкие пряники с корицей и мёдом.',
+   items:[{n:'Мука',q:'200 г',g:'grocery'},{n:'Мёд',q:'60 г',g:'grocery'},
+    {n:'Сахар',q:'60 г',g:'grocery'},{n:'Корица',q:'1 ч. л.',g:'grocery'},
+    {n:'Яйцо',q:'1 шт',g:'dairy'}]},
+
+  {id:'waffle', cat:'sweets', name:'Вафли', img:'waffle.png', time:'25 мин',
+   desc:'Хрустящие вафли к чаю и какао.',
+   items:[{n:'Мука',q:'150 г',g:'grocery'},{n:'Яйца',q:'2 шт',g:'dairy'},
+    {n:'Молоко',q:'100 мл',g:'dairy'},{n:'Сахар',q:'60 г',g:'grocery'},
+    {n:'Масло сливочное',q:'50 г',g:'dairy'}]},
+
+  {id:'eclair', cat:'sweets', name:'Эклеры', img:'eclair.png', time:'60 мин',
+   desc:'Заварные пирожные с кремом и глазурью.',
+   items:[{n:'Мука',q:'120 г',g:'grocery'},{n:'Яйца',q:'2 шт',g:'dairy'},
+    {n:'Молоко',q:'150 мл',g:'dairy'},{n:'Масло сливочное',q:'50 г',g:'dairy'},
+    {n:'Сахар',q:'50 г',g:'grocery'}]},
+
+  {id:'cheesecake', cat:'sweets', name:'Чизкейк', img:'cheesecake.png', time:'70 мин',
+   desc:'Сырный десерт на песочной основе.',
+   items:[{n:'Сыр сливочный',q:'200 г',g:'dairy'},{n:'Печенье',q:'100 г',g:'grocery'},
+    {n:'Яйца',q:'2 шт',g:'dairy'},{n:'Сахар',q:'60 г',g:'grocery'},
+    {n:'Масло сливочное',q:'40 г',g:'dairy'}]},
+
+  {id:'tiramisu', cat:'sweets', name:'Тирамису', img:'tiramisu.png', time:'40 мин',
+   desc:'Кофейный десерт с маскарпоне и савоярди.',
+   items:[{n:'Сыр маскарпоне',q:'150 г',g:'dairy'},{n:'Савоярди',q:'100 г',g:'grocery'},
+    {n:'Кофе',q:'100 мл',g:'drinks'},{n:'Яйца',q:'2 шт',g:'dairy'},
+    {n:'Сахар',q:'50 г',g:'grocery'}]},
+
+  {id:'syrniki', cat:'sweets', name:'Сырники со сметаной', img:'syrniki.png', time:'25 мин',
+   desc:'Творожные оладьи — сладкий финал вечера.',
+   items:[{n:'Творог',q:'200 г',g:'dairy'},{n:'Яйцо',q:'1 шт',g:'dairy'},
+    {n:'Мука',q:'60 г',g:'grocery'},{n:'Сахар',q:'2 ст. л.',g:'grocery'},
+    {n:'Сметана',q:'2 ст. л.',g:'dairy'}]},
+
+  {id:'cupcake', cat:'bakery', name:'Кекс с изюмом', img:'cupcake.png', time:'50 мин',
+   desc:'Домашний кекс к чаю и какао.',
+   items:[{n:'Мука',q:'150 г',g:'grocery'},{n:'Яйца',q:'2 шт',g:'dairy'},
+    {n:'Сахар',q:'100 г',g:'grocery'},{n:'Изюм',q:'50 г',g:'sweets'},
+    {n:'Масло сливочное',q:'80 г',g:'dairy'}]},
+
+  {id:'kissel', cat:'drinks', name:'Кисель', img:'kissel.png', time:'20 мин',
+   desc:'Густой ягодный напиток из клюквы или малины.',
+   items:[{n:'Ягоды',q:'150 г',g:'sweets'},{n:'Сахар',q:'60 г',g:'grocery'},
+    {n:'Крахмал',q:'2 ст. л.',g:'grocery'},{n:'Вода',q:'500 мл',g:'drinks'}]},
+
+  {id:'compote', cat:'drinks', name:'Компот', img:'compote.png', time:'25 мин',
+   desc:'Сухофрукты, залитые горячей водой.',
+   items:[{n:'Сухофрукты',q:'100 г',g:'sweets'},{n:'Сахар',q:'50 г',g:'grocery'},
+    {n:'Вода',q:'700 мл',g:'drinks'}]},
+
+  {id:'mors', cat:'drinks', name:'Морс', img:'mors.png', time:'15 мин',
+   desc:'Клюквенный морс — свежий и кислый.',
+   items:[{n:'Клюква',q:'150 г',g:'sweets'},{n:'Сахар',q:'60 г',g:'grocery'},
+    {n:'Вода',q:'600 мл',g:'drinks'}]},
+
+  {id:'mulled', cat:'drinks', name:'Глинтвейн', img:'mulled.png', time:'20 мин',
+   desc:'Красное вино с корицей, гвоздикой и цедрой.',
+   items:[{n:'Вино красное',q:'250 мл',g:'drinks'},{n:'Корица',q:'1 палочка',g:'grocery'},
+    {n:'Гвоздика',q:'2 шт',g:'grocery'},{n:'Лимон',q:'0.5 шт',g:'veg'},
+    {n:'Сахар',q:'1 ст. л.',g:'grocery'}]},
+
+  {id:'coffee', cat:'drinks', name:'Кофе', img:'coffee.png', time:'5 мин',
+   desc:'Чашка кофе после всех блюд.',
+   items:[{n:'Кофе молотый',q:'20 г',g:'drinks'},{n:'Вода',q:'200 мл',g:'drinks'},
+    {n:'Молоко',q:'100 мл',g:'dairy'},{n:'Сахар',q:'1 ч. л.',g:'grocery'}]},
+
+  {id:'tea', cat:'drinks', name:'Чай', img:'tea.png', time:'5 мин',
+   desc:'Чёрный или зелёный чай к десертам.',
+   items:[{n:'Чай',q:'2 ч. л.',g:'grocery'},{n:'Вода',q:'400 мл',g:'drinks'},
+    {n:'Сахар',q:'1 ч. л.',g:'grocery'},{n:'Лимон',q:'0.5 шт',g:'veg'}]},
 ];
 
 const BASE_IDS = ['olivie','caesar','cheese','carrot','tomato','caviar','skewers','sausage','hotchicken','mandarin','muffin','cola','juice','lime','cocoa'];
 const PRESETS = [
-  {id:'final', name:'Наш выбор', desc:'Договорённый состав без изменений', ids:BASE_IDS},
+  {id:'final', name:'Базовый стол', desc:'Классический новогодний стол на двоих', ids:BASE_IDS},
+  {id:'classic', name:'Новогодняя классика', desc:'Винегрет, запечённое, Наполеон, морс и компот',
+   ids:['vinaigrette','crabsalad','sauerkraut','beetroot','sprats','shrimp','olives','lasagna','turkey','stuffedpepper','mash','napoleon','honeycake','gingerbread','mors','compote','coffee']},
   {id:'grazing', name:'Закуски и напитки', desc:'Сидим, перекусываем, не готовим',
    ids:['tomato','caviar','skewers','sausage','mandarin','muffin','cola','juice','lime','cocoa']},
   {id:'dinner', name:'Салаты и горячее', desc:'Основной стол без мелочей',
@@ -333,6 +527,10 @@ const CUISINE_NAMES = {
   tatar:'Татарская кухня', bashkir:'Башкирская кухня', caucasus:'Кавказская кухня',
   pomor:'Поморская кухня', siberian:'Сибирская кухня', kalmyk:'Калмыцкая кухня',
   buryat:'Бурятская кухня'
+};
+const CUISINE_SHORT = {
+  tatar:'Татарская', bashkir:'Башкирская', caucasus:'Кавказская', pomor:'Поморская',
+  siberian:'Сибирская', kalmyk:'Калмыцкая', buryat:'Бурятская'
 };
 
 const CUISINES = [
@@ -350,6 +548,7 @@ const CUISINES = [
 const LS_SELECTED = 'ny2026-v3-selected';
 const LS_CHECKED  = 'ny2026-v3-checked';
 const LS_PERSONS  = 'ny2026-v3-persons';
+const LS_FILTERS  = 'ny2026-v3-filters';
 const PERSON_OPTIONS = [1,2,3,4,6,8];
 const byId = Object.fromEntries(DISHES.map(d=>[d.id,d]));
 
@@ -362,8 +561,53 @@ let selected = new Set(load(LS_SELECTED, BASE_IDS).filter(id=>byId[id]));
 let checked = new Set(load(LS_CHECKED, []));
 let persons = load(LS_PERSONS, 2);
 if(!PERSON_OPTIONS.includes(persons)) persons = 2;
-let filter = 'all';
-let tableMode = 'selected';
+const ALL_CUISINE_IDS = Object.keys(CUISINE_NAMES);
+const FILTER_DEFAULTS = {
+  cats: CATS.map(c=>c.id),
+  cuisines: ALL_CUISINE_IDS,
+  showNational: true,
+  hideSelected: false,
+  recipesOnly: false
+};
+function loadFilters(){
+  const raw=load(LS_FILTERS,{})||{};
+  const cats=Array.isArray(raw.cats) ? raw.cats.filter(id=>FILTER_DEFAULTS.cats.includes(id)) : FILTER_DEFAULTS.cats;
+  const cuisines=Array.isArray(raw.cuisines) ? raw.cuisines.filter(id=>ALL_CUISINE_IDS.includes(id)) : FILTER_DEFAULTS.cuisines;
+  return {
+    cats:new Set(cats),
+    cuisines:new Set(cuisines),
+    showNational:typeof raw.showNational==='boolean' ? raw.showNational : true,
+    hideSelected:typeof raw.hideSelected==='boolean' ? raw.hideSelected : false,
+    recipesOnly:typeof raw.recipesOnly==='boolean' ? raw.recipesOnly : false
+  };
+}
+const initialFilters=loadFilters();
+let visibleCats=initialFilters.cats;
+let visibleCuisines=initialFilters.cuisines;
+let showNational=initialFilters.showNational;
+let hideSelected=initialFilters.hideSelected;
+let recipesOnly=initialFilters.recipesOnly;
+let tableMode='selected';
+
+function saveFilters(){
+  save(LS_FILTERS,{
+    cats:[...visibleCats], cuisines:[...visibleCuisines],
+    showNational, hideSelected, recipesOnly
+  });
+}
+function dishVisible(d){
+  if(recipesOnly && !d.recipe) return false;
+  if(hideSelected && selected.has(d.id)) return false;
+  if(!visibleCats.has(d.cat)) return false;
+  if(d.cuisine) return showNational && d.cuisine.some(c=>visibleCuisines.has(c));
+  return true;
+}
+function resetFilters(){
+  visibleCats=new Set(FILTER_DEFAULTS.cats);
+  visibleCuisines=new Set(FILTER_DEFAULTS.cuisines);
+  showNational=true; hideSelected=false; recipesOnly=false;
+  saveFilters();
+}
 
 const $ = s => document.querySelector(s);
 const icon = (id,cls='ic') => `<svg class="${cls}"><use href="${id.startsWith('#')?id:'#'+id}"/></svg>`;
@@ -452,9 +696,36 @@ function renderCuisines(){
 
 /* ---------- filters + menu ---------- */
 function renderFilters(){
-  const all=[{id:'all',name:'Всё'},...CATS,{id:'recipes',name:'С рецептами'}];
-  $('#filters').innerHTML=all.map(c=>
-    `<button class="filter-btn ${filter===c.id?'active':''}" data-filter="${c.id}" type="button">${c.name}</button>`).join('');
+  const visibleCount=DISHES.filter(dishVisible).length;
+  const catPills=CATS.map(c=>{
+    const n=DISHES.filter(d=>d.cat===c.id&&dishVisible(d)).length;
+    return `<button class="filter-pill" data-toggle-cat="${c.id}" aria-pressed="${visibleCats.has(c.id)}" type="button">${icon(c.icon)}${c.name} <b>${n}</b></button>`;
+  }).join('');
+  const cuisinePills=ALL_CUISINE_IDS.map(id=>{
+    const n=DISHES.filter(d=>d.cuisine&&d.cuisine.includes(id)&&dishVisible(d)).length;
+    return `<button class="filter-pill" data-toggle-cuisine="${id}" aria-pressed="${visibleCuisines.has(id)}" type="button">${CUISINE_SHORT[id]} <b>${n}</b></button>`;
+  }).join('');
+
+  $('#filters').innerHTML=`
+    <div class="filters-top">
+      <div class="filter-summary">Показано <b>${visibleCount}</b> из ${DISHES.length} блюд</div>
+      <button class="filter-reset" data-reset-filters type="button">Сбросить фильтры</button>
+    </div>
+    <div class="filter-switches">
+      <button class="switch-chip" data-toggle-national aria-pressed="${showNational}" type="button">Национальные кухни</button>
+      <button class="switch-chip" data-toggle-selected aria-pressed="${hideSelected}" type="button">Скрыть выбранные</button>
+      <button class="switch-chip" data-toggle-recipes aria-pressed="${recipesOnly}" type="button">С рецептами</button>
+    </div>
+    <div class="filter-groups">
+      <div class="filter-group">
+        <div class="filter-group-title">Категории</div>
+        <div class="filter-pills">${catPills}</div>
+      </div>
+      <div class="filter-group ${showNational?'':'is-off'}">
+        <div class="filter-group-title">Кухни народов России</div>
+        <div class="filter-pills">${cuisinePills}</div>
+      </div>
+    </div>`;
 }
 function dishCard(d){
   return `<article class="dish ${selected.has(d.id)?'selected':''}" data-id="${d.id}" role="button" tabindex="0" aria-pressed="${selected.has(d.id)}" aria-label="${esc(d.name)}">
@@ -473,17 +744,17 @@ function dishCard(d){
   </article>`;
 }
 function renderMenu(){
-  if(filter==='recipes'){
-    const dishes=DISHES.filter(d=>d.recipe);
-    $('#menuContainer').innerHTML=`<div class="cat-block">
-      <div class="cat-title"><span class="cat-icon">${icon('#i-book')}</span><h3>Рецепты</h3><span class="rule"></span><span class="qty">${dishes.length} блюд</span></div>
-      <div class="dish-grid">${dishes.map(dishCard).join('')}</div>
+  const visible=DISHES.filter(dishVisible);
+  if(!visible.length){
+    $('#menuContainer').innerHTML=`<div class="filter-empty">
+      <b>Под фильтры ничего не подошло</b>
+      <span>Включите категорию или кухню либо сбросьте фильтры.</span><br>
+      <button data-reset-filters type="button">Сбросить фильтры</button>
     </div>`;
     return;
   }
-  const shown=CATS.filter(c=>filter==='all'||filter===c.id);
-  $('#menuContainer').innerHTML=shown.map(cat=>{
-    const dishes=DISHES.filter(d=>d.cat===cat.id);
+  const shown=CATS.map(cat=>({cat,dishes:visible.filter(d=>d.cat===cat.id)})).filter(g=>g.dishes.length);
+  $('#menuContainer').innerHTML=shown.map(({cat,dishes})=>{
     const picked=dishes.filter(d=>selected.has(d.id)).length;
     return `<div class="cat-block">
       <div class="cat-title"><span class="cat-icon">${icon(cat.icon)}</span><h3>${cat.name}</h3><span class="rule"></span><span class="qty">${picked} из ${dishes.length}</span></div>
@@ -494,15 +765,15 @@ function renderMenu(){
 
 /* ---------- the table ---------- */
 function renderTable(){
-  const dishes = tableMode==='all' ? DISHES : DISHES.filter(d=>selected.has(d.id));
+  const dishes=tableMode==='all' ? DISHES.filter(dishVisible) : DISHES.filter(d=>selected.has(d.id));
   $('#tableSurface').innerHTML = dishes.length ? dishes.map(d=>`
     <button class="plate ${selected.has(d.id)?'on':''}" data-plate="${d.id}" type="button" title="${esc(d.name)} — ${selected.has(d.id)?'убрать со стола':'добавить на стол'}">
       <span class="plate-dish"><img src="assets/${d.img}" alt="${esc(d.name)}" loading="lazy"></span>
       <span class="plate-label">${esc(d.name)}</span>
     </button>`).join('')
-    : `<div class="final-empty">Стол пока пуст. Выберите блюда ниже или нажмите «Все блюда».</div>`;
+    : `<div class="final-empty">${tableMode==='all'?'По текущим фильтрам блюд нет.':'Стол пока пуст. Выберите блюда ниже или нажмите «Все блюда».'}</div>`;
   $('#tableCaption').textContent = tableMode==='all'
-    ? `весь конструктор · ${DISHES.length} тарелок · на ${persons} ${persons<5?'персоны':'персон'}`
+    ? `${dishes.length} ${dishes.length===1?'тарелка':(dishes.length<5?'тарелки':'тарелок')} в конструкторе · на ${persons} ${persons<5?'персоны':'персон'}`
     : `${selected.size} ${selected.size===1?'тарелка':(selected.size<5?'тарелки':'тарелок')} на столе · на ${persons} ${persons<5?'персоны':'персон'}`;
   document.querySelectorAll('.table-mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===tableMode));
 }
@@ -542,7 +813,7 @@ function renderSummary(pop=false){
 function renderAll(pop=false){
   renderPersons(); renderPresets(); renderCuisines(); renderFilters(); renderMenu(); renderSummary(pop);
   renderTable(); renderFinalList();
-  save(LS_SELECTED,[...selected]); save(LS_PERSONS,persons);
+  save(LS_SELECTED,[...selected]); save(LS_PERSONS,persons); saveFilters();
 }
 
 /* ---------- shopping ---------- */
@@ -635,12 +906,33 @@ $('#cuisineGrid').addEventListener('click',e=>{
   toast(`Стол собран: ${CUISINES.find(c=>c.id===btn.dataset.cuisine).name} · ${ids.length} блюд`);
 });
 $('#filters').addEventListener('click',e=>{
-  const btn=e.target.closest('[data-filter]'); if(!btn) return;
-  filter=btn.dataset.filter; renderFilters(); renderMenu();
+  const reset=e.target.closest('[data-reset-filters]');
+  if(reset){ resetFilters(); renderAll(); toast('Фильтры сброшены'); return; }
+
+  const cat=e.target.closest('[data-toggle-cat]');
+  if(cat){
+    const id=cat.dataset.toggleCat;
+    visibleCats.has(id)?visibleCats.delete(id):visibleCats.add(id);
+    renderAll(); return;
+  }
+  const cuisine=e.target.closest('[data-toggle-cuisine]');
+  if(cuisine){
+    const id=cuisine.dataset.toggleCuisine;
+    visibleCuisines.has(id)?visibleCuisines.delete(id):visibleCuisines.add(id);
+    renderAll(); return;
+  }
+  const national=e.target.closest('[data-toggle-national]');
+  if(national){ showNational=!showNational; renderAll(); return; }
+  const hide=e.target.closest('[data-toggle-selected]');
+  if(hide){ hideSelected=!hideSelected; renderAll(); return; }
+  const recipes=e.target.closest('[data-toggle-recipes]');
+  if(recipes){ recipesOnly=!recipesOnly; renderAll(); }
 });
 $('#categoryChips').addEventListener('click',e=>{
   const btn=e.target.closest('[data-chip]'); if(!btn) return;
-  filter=btn.dataset.chip; renderFilters(); renderMenu();
+  visibleCats=new Set([btn.dataset.chip]);
+  hideSelected=false; recipesOnly=false;
+  renderAll();
   $('.menu-section').scrollIntoView({behavior:'smooth',block:'start'});
 });
 document.querySelector('.table-toggle').addEventListener('click',e=>{
@@ -664,6 +956,8 @@ $('#printListBtn').addEventListener('click',()=>window.print());
 
 function toggleDish(id){ selected.has(id)?selected.delete(id):selected.add(id); renderAll(true); }
 $('#menuContainer').addEventListener('click',e=>{
+  const reset=e.target.closest('[data-reset-filters]');
+  if(reset){ resetFilters(); renderAll(); toast('Фильтры сброшены'); return; }
   const rec=e.target.closest('.dish-recipe');
   if(rec){ e.stopPropagation(); openRecipe(rec.dataset.recipe); return; }
   const card=e.target.closest('.dish'); if(card) toggleDish(card.dataset.id);
