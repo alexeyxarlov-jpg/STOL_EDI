@@ -1043,6 +1043,14 @@ const LS_CHECKED  = 'ny2026-v3-checked';
 const LS_PERSONS  = 'ny2026-v3-persons';
 const LS_FILTERS  = 'ny2026-v4-filters';
 const PERSON_OPTIONS = [1,2,3,4,6,8];
+/* Фото разложены по двум корневым папкам: веб-загрузка GitHub limited to 100 files. */
+const IMG_FOLDERS = {
+  assets1: 'adyghe.webp applepie.webp bakedapple.webp bakedpumpkin.webp baursak.webp bbqburger.webp beefribs.webp beetroot.webp belesh.webp berrypie.webp bortsog.webp brisket.webp broccoli.webp brownie.webp brussels.webp buckwheat.webp burger.webp cabbagepie.webp caesar.webp california.webp caprese.webp carrot.webp cauliflower.webp caviar.webp chakchak.webp cheese.webp cheesecake.webp cheeseplate.webp chickenburger.webp chickenshashlik.webp cocoa.webp coffee.webp cola.webp compote.webp cookies.webp countrypotato.webp couscous.webp crabsalad.webp croissant.webp cupcake.webp dauphinois.webp draniki.webp echpochmak.webp eclair.webp filetmignon.webp fishpie.webp frenchpotato.webp fries.webp fruitplate.webp gingerbread.webp glazedcarrot.webp gnezdogluharya.webp goose.webp grapes.webp greenbeans.webp grillchicken.webp grilledveg.webp grillsausages.webp gubadia.webp herring.webp honeycake.webp hotchicken.webp hotdog.webp hummus.webp jomba.webp juice.webp kalitki.webp khinkal.webp khuushuur.webp kissel.webp kulebyaka.webp kumys.webp kurnik.webp kystybyi.webp lambchops.webp lambshashlik.webp lasagna.webp lemonade.webp'.split(' '),
+  assets2: 'lula.webp mandarin.webp mash.webp meatballs.webp meatpie.webp milkshake.webp mimosa.webp mors.webp muffin.webp mulled.webp mushrooms.webp muzhskie.webp nachos.webp napoleon.webp neznost.webp nicoise.webp nuggets.webp obzhorka.webp olives.webp olivie.webp ospie.webp panzanella.webp pearpie.webp pelmeni.webp pepperoni.webp philadelphia.webp pilaf.webp pinenuts.webp pizza.webp porkshashlik.webp potatocasserole.webp pumpkinsoup.webp quiche.webp quinoa.webp rasstegai.webp ribeye.webp ribs.webp riceveg.webp rosemarypotato.webp salad.webp salmon.webp salmonsteak.webp sandwich.webp sauerkraut.webp sausage.webp shawarma.webp shrimp.webp shulpa.webp skewersnew.webp sliders.webp sprats.webp stew.webp stolichny.webp stroganina.webp stuffedpepper.webp sunflower.webp sushiset.webp syrniki.webp tabbouleh.webp tacos.webp tbone.webp tea.webp tiffany.webp tiramisu.webp tomato.webp truffles.webp turkey.webp ukha.webp vatrushka.webp vegburger.webp vinaigrette.webp vitaminny.webp waffle.webp waldorf.webp wings.webp wok.webp zhizhig.webp'.split(' '),
+};
+const IMG_DIR = {};
+Object.entries(IMG_FOLDERS).forEach(([dir,files])=>files.forEach(f=>IMG_DIR[f]=dir));
+const imgPath = d => `${IMG_DIR[d.img]}/${d.img}`;
 const byId = Object.fromEntries(DISHES.map(d=>[d.id,d]));
 
 function load(key, fallback){
@@ -1168,7 +1176,7 @@ function presetBalance(p){
 }
 function renderPresets(){
   $('#presetGrid').innerHTML=PRESETS.map(p=>{
-    const covers=p.ids.slice(0,4).map(id=>`<img src="assets/${byId[id].img}" alt="" loading="lazy">`).join('');
+    const covers=p.ids.slice(0,4).map(id=>`<img src="${imgPath(byId[id])}" alt="" loading="lazy">`).join('');
     return `<button class="preset ${isPresetActive(p)?'active':''}" data-preset="${p.id}" type="button">
       ${p.focus?`<span class="preset-label">${esc(p.focus)}</span>`:''}
       <div class="preset-covers">${covers}${p.ids.length>4?`<span class="more">+${p.ids.length-4}</span>`:''}</div>
@@ -1188,7 +1196,7 @@ function cuisineIds(id){
 function renderCuisines(){
   $('#cuisineGrid').innerHTML=CUISINES.map(c=>{
     const ids=cuisineIds(c.id);
-    const covers=ids.slice(0,4).map(id=>`<img src="assets/${byId[id].img}" alt="" loading="lazy">`).join('');
+    const covers=ids.slice(0,4).map(id=>`<img src="${imgPath(byId[id])}" alt="" loading="lazy">`).join('');
     return `<button class="cuisine-card" data-cuisine="${c.id}" type="button">
       <div class="preset-covers">${covers}${ids.length>4?`<span class="more">+${ids.length-4}</span>`:''}</div>
       <div class="preset-name">${esc(c.name)}</div>
@@ -1233,7 +1241,7 @@ function renderFilters(){
 }
 function dishCard(d){
   return `<article class="dish ${selected.has(d.id)?'selected':''}" data-id="${d.id}" role="button" tabindex="0" aria-pressed="${selected.has(d.id)}" aria-label="${esc(d.name)}">
-    <div class="dish-img"><img src="assets/${d.img}" alt="${esc(d.name)}" loading="lazy">${d.recipe?`<span class="recipe-badge" title="Есть пошаговый рецепт">${icon('#i-book')}</span>`:''}<span class="dish-check">${icon('#i-check')}</span></div>
+    <div class="dish-img"><img src="${imgPath(d)}" alt="${esc(d.name)}" loading="lazy">${d.recipe?`<span class="recipe-badge" title="Есть пошаговый рецепт">${icon('#i-book')}</span>`:''}<span class="dish-check">${icon('#i-check')}</span></div>
     <div class="dish-body">
       ${d.cuisine?`<span class="cuisine-label">${CUISINE_NAMES[d.cuisine[0]]}</span>`:''}
       <h4>${esc(d.name)}</h4>
@@ -1310,7 +1318,7 @@ function renderTable(){
   const dishes=tableMode==='all' ? DISHES.filter(dishVisible) : DISHES.filter(d=>selected.has(d.id));
   $('#tableSurface').innerHTML = dishes.length ? dishes.map(d=>`
     <button class="plate ${selected.has(d.id)?'on':''}" data-plate="${d.id}" type="button" title="${esc(d.name)} — ${selected.has(d.id)?'убрать со стола':'добавить на стол'}">
-      <span class="plate-dish"><img src="assets/${d.img}" alt="${esc(d.name)}" loading="lazy"></span>
+      <span class="plate-dish"><img src="${imgPath(d)}" alt="${esc(d.name)}" loading="lazy"></span>
       <span class="plate-label">${esc(d.name)}</span>
     </button>`).join('')
     : `<div class="final-empty">${tableMode==='all'?'По текущим фильтрам блюд нет.':'Стол пока пуст. Выберите блюда ниже или нажмите «Все блюда».'}</div>`;
